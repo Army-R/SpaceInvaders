@@ -7,6 +7,9 @@ pygame.init()
 # Create the screen: w,h 
 screen = pygame.display.set_mode((800, 600)) 
 
+# Background image
+background = pygame.image.load('images\\background.png')
+
 # Caption and Icon
 pygame.display.set_caption('Space Invaders')
 icon = pygame.image.load('images\\ovni.png')
@@ -30,14 +33,16 @@ def player(x, y):
     screen.blit(playerImg, (x, y))
 
 # Function to display the enemy
-def enemy(x,y):
-    screen.blit(enemyImg, (x,y))
+def enemy(x, y):
+    screen.blit(enemyImg, (x, y))
 
 # Game loop
 running = True
 while running:
     # RGB screen values
     screen.fill((255, 255, 255))
+    # Set background
+    screen.blit(background, (0, 0))
    
     for event in pygame.event.get():
         # Exit the screen
@@ -67,7 +72,7 @@ while running:
     # Update enemyX values
     enemyX += enemyX_move
 
-    # Set boundaries for the enemy
+    # Make the enemy move left-right and down envery time it reach the boundary
     if enemyX <= 0:
         enemyX_move = 0.3
         enemyY += enemyY_move
