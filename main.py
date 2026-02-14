@@ -20,9 +20,10 @@ playerX_move = 0
 
 # Set Enemy image and coordinates 
 enemyImg = pygame.image.load('images\\enemy.png')
-enemyX = random.randint(6, 794)
-enemyY = random.randint(80, 526)
-enemyY_move = 0
+enemyX = random.randint(0, 800)
+enemyY = random.randint(50, 150)
+enemyX_move = 0.3
+enemyY_move = 40
 
 # Function to display the player
 def player(x, y):
@@ -62,6 +63,17 @@ while running:
         playerX = 0
     elif playerX >= 736:
         playerX = 736
+
+    # Update enemyX values
+    enemyX += enemyX_move
+
+    # Set boundaries for the enemy
+    if enemyX <= 0:
+        enemyX_move = 0.3
+        enemyY += enemyY_move
+    elif enemyX >= 736:
+        enemyX_move = -0.3
+        enemyY += enemyY_move
 
     # Call player function
     player(playerX, playerY)
