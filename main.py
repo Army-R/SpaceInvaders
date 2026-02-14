@@ -1,0 +1,72 @@
+import pygame
+import random
+
+# initialize pygame
+pygame.init()
+
+# Create the screen: w,h 
+screen = pygame.display.set_mode((800, 600)) 
+
+# Caption and Icon
+pygame.display.set_caption('Space Invaders')
+icon = pygame.image.load('images\\ovni.png')
+pygame.display.set_icon(icon)
+
+# Set Player image and coordinates 
+playerImg = pygame.image.load('images\\player.png')
+playerX = 370
+playerY = 520
+playerX_move = 0
+
+# Set Enemy image and coordinates 
+enemyImg = pygame.image.load('images\\enemy.png')
+enemyX = random.randint(6, 794)
+enemyY = random.randint(80, 526)
+enemyY_move = 0
+
+# Function to display the player
+def player(x, y):
+    screen.blit(playerImg, (x, y))
+
+# Function to display the enemy
+def enemy(x,y):
+    screen.blit(enemyImg, (x,y))
+
+# Game loop
+running = True
+while running:
+    # RGB screen values
+    screen.fill((255, 255, 255))
+   
+    for event in pygame.event.get():
+        # Exit the screen
+        if event.type == pygame.QUIT:
+            running = False
+
+        # Move the player
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_LEFT:
+                playerX_move = -0.3
+            if event.key == pygame.K_RIGHT:
+                playerX_move = 0.3
+        if event.type == pygame.KEYUP:
+            if event.key == pygame.K_LEFT or event.key == pygame.K_RIGHT:
+                playerX_move = 0
+        
+
+    # Update playerX values
+    playerX += playerX_move
+
+    # Set boundaries for the player
+    if playerX <= 0:
+        playerX = 0
+    elif playerX >= 736:
+        playerX = 736
+
+    # Call player function
+    player(playerX, playerY)
+    # Call the enemy function
+    enemy(enemyX, enemyY)
+
+    # Update the screen
+    pygame.display.update()
