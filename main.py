@@ -30,8 +30,9 @@ enemyY_move = 40
 
 # Set Bullet image and coordinates 
 bulletImg = pygame.image.load('images\\bullet.png')
+bulletX = 0
 bulletY = 520
-bulletY_move = 0.5
+bulletY_move = 1
 bullet_state = 'ready' # is not visible, no motion
 
 # Function to display the player
@@ -70,7 +71,9 @@ while running:
                 playerX_move = 0.3
             # Shoot the bullet
             if event.key == pygame.K_SPACE:
-                fire_bullet(playerX, bulletY)
+                if bullet_state is 'ready':
+                    bulletX = playerX # Get the current x coordinate of player
+                    fire_bullet(bulletX, bulletY)
         
         if event.type == pygame.KEYUP:
             if event.key == pygame.K_LEFT or event.key == pygame.K_RIGHT:
@@ -96,9 +99,13 @@ while running:
         enemyX_move = -0.3
         enemyY += enemyY_move
 
+    # Bullet reload
+    if bulletY <= 0:
+        bulletY = 520
+        bullet_state = 'ready'
     # Bullet movement
     if bullet_state is 'fire':
-        fire_bullet(playerX, bulletY)
+        fire_bullet(bulletX, bulletY)
         bulletY -= bulletY_move
 
     # Call player function
