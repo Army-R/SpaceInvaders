@@ -22,12 +22,21 @@ playerX = 370
 playerY = 520
 playerX_move = 0
 
-# Set Enemy image and coordinates 
-enemyImg = pygame.image.load('images\\enemy.png')
-enemyX = random.randint(0, 735)
-enemyY = random.randint(50, 150)
-enemyX_move = 0.1
-enemyY_move = 40
+# Enemies list for image and coordinates
+enemyImg = [] 
+enemyX = []
+enemyY = []
+enemyX_move = []
+enemyY_move = []
+num_of_enemies = 10
+
+# Function to create the enemy
+for i in range(num_of_enemies):
+    enemyImg.append(pygame.image.load('images\\enemy.png'))
+    enemyX.append(random.randint(0, 735))
+    enemyY.append(random.randint(50, 150))
+    enemyX_move.append(0.2)
+    enemyY_move.append(40)
 
 # Set Bullet image and coordinates 
 bulletImg = pygame.image.load('images\\bullet.png')
@@ -44,8 +53,8 @@ def player(x, y):
     screen.blit(playerImg, (x, y))
 
 # Function to display the enemy
-def enemy(x, y):
-    screen.blit(enemyImg, (x, y))
+def enemy(x, y, i):
+    screen.blit(enemyImg[i], (x, y))
 
 # Function to display and fire the bullet
 def fire_bullet(x, y):
@@ -56,7 +65,7 @@ def fire_bullet(x, y):
 # Function to find the distance between two points with coordinates for the collition
 def is_collition(enemyX, enemyY, bulletX, bulletY):
     distance = math.sqrt((math.pow(enemyX - bulletX, 2)) + (math.pow(enemyY - bulletY, 2)))
-    if distance < 57:
+    if distance < 27:
         return True
     else:
         return False
@@ -99,17 +108,31 @@ while running:
         playerX = 0
     elif playerX >= 736:
         playerX = 736
+    
+    # Create a for loop to interate over the enemie list
+    for i in range(num_of_enemies):
+        # Update enemyX values
+        enemyX[i] += enemyX_move[i]
+        # Make the enemy move left-right and down envery time it reach the boundary
+        if enemyX[i] <= 0:
+            enemyX_move[i] = 0.2
+            enemyY[i] += enemyY_move[i]
+        elif enemyX[i] >= 736:
+            enemyX_move[i] = -0.2
+            enemyY[i] += enemyY_move[i]
+        
+        # Call the collition function to check collition
+        collition = is_collition(enemyX[i], enemyY[i], bulletX, bulletY)
+        if collition:
+            bulletY = 520
+            bullet_state = 'ready'
+            score += 1
+            print(score)
+            enemyX[i] = random.randint(0, 735)
+            enemyY[i] = random.randint(50, 150)
 
-    # Update enemyX values
-    enemyX += enemyX_move
-
-    # Make the enemy move left-right and down envery time it reach the boundary
-    if enemyX <= 0:
-        enemyX_move = 0.1
-        enemyY += enemyY_move
-    elif enemyX >= 736:
-        enemyX_move = -0.1
-        enemyY += enemyY_move
+        # Call the enemy function
+        enemy(enemyX[i], enemyY[i], i)
 
     # Bullet reload
     if bulletY <= 0:
@@ -120,20 +143,8 @@ while running:
         fire_bullet(bulletX, bulletY)
         bulletY -= bulletY_move
 
-    # Call the collition function to check collition
-    collition = is_collition(enemyY, enemyY, bulletX, bulletY)
-    if collition:
-        bulletY = 520
-        bullet_state = 'ready'
-        score += 1
-        print(score)
-        enemyX = random.randint(0, 735)
-        enemyY = random.randint(50, 150)
-
     # Call player function
     player(playerX, playerY)
-    # Call the enemy function
-    enemy(enemyX, enemyY)
 
     # Update the screen
     pygame.display.update()
