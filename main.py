@@ -1,6 +1,7 @@
 import pygame
 import random
 import math
+from pygame import mixer
 
 # initialize pygame
 pygame.init()
@@ -10,6 +11,10 @@ screen = pygame.display.set_mode((800, 600))
 
 # Background image
 background = pygame.image.load('images\\background.png')
+
+# Background sound
+mixer.music.load('sound\\background.wav')
+mixer.music.play(-1) # -1 to play on loop
 
 # Caption and Icon
 pygame.display.set_caption('Space Invaders')
@@ -101,6 +106,9 @@ while running:
             # Shoot the bullet
             if event.key == pygame.K_SPACE:
                 if bullet_state is 'ready':
+                    # Bullet sound
+                    bullet_sound = mixer.Sound('sound\\laser.wav')
+                    bullet_sound.play()
                     bulletX = playerX # Get the current x coordinate of player
                     fire_bullet(bulletX, bulletY)
         
@@ -132,6 +140,9 @@ while running:
         # Call the collition function to check collition
         collition = is_collition(enemyX[i], enemyY[i], bulletX, bulletY)
         if collition:
+            # Collition sound
+            collition_sound = mixer.Sound('sound\\explosion.wav')
+            collition_sound.play()
             bulletY = 520
             bullet_state = 'ready'
             score += 1
