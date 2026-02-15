@@ -45,8 +45,16 @@ bulletY = 520
 bulletY_move = 1
 bullet_state = 'ready' # is not visible, no motion
 
-# Score variable
+# Set score text
 score = 0
+font = pygame.font.Font('freesansbold.ttf', 32)
+fontX = 10
+fontY = 10
+
+# Function to display scroe on the screen
+def show_score(x, y):
+    score_render = font.render('Score: ' + str(score), True, (0, 0, 0))
+    screen.blit(score_render, (x, y))
 
 # Function to display the player
 def player(x, y):
@@ -127,7 +135,6 @@ while running:
             bulletY = 520
             bullet_state = 'ready'
             score += 1
-            print(score)
             enemyX[i] = random.randint(0, 735)
             enemyY[i] = random.randint(50, 150)
 
@@ -145,6 +152,7 @@ while running:
 
     # Call player function
     player(playerX, playerY)
-
+    # Call show_score function
+    show_score(fontX, fontY)
     # Update the screen
     pygame.display.update()
