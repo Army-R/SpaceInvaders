@@ -36,7 +36,7 @@ enemyY_move = []
 num_of_enemies = 10
 
 # Function to create the enemy
-for i in range(num_of_enemies):
+for _ in range(num_of_enemies):
     enemyImg.append(pygame.image.load('images\\enemy.png'))
     enemyX.append(random.randint(0, 735))
     enemyY.append(random.randint(50, 150))
@@ -56,10 +56,18 @@ font = pygame.font.Font('freesansbold.ttf', 32)
 fontX = 10
 fontY = 10
 
+# Game over text
+game_over_text = pygame.font.Font('freesansbold.ttf', 72)
+
 # Function to display scroe on the screen
 def show_score(x, y):
     score_render = font.render('Score: ' + str(score), True, (0, 0, 0))
     screen.blit(score_render, (x, y))
+
+# Function to display game over on the screen
+def game_over():
+    game_over_render = game_over_text.render('GAME OVER', True, (0, 0, 0))
+    screen.blit(game_over_render, (200, 250))
 
 # Function to display the player
 def player(x, y):
@@ -127,6 +135,12 @@ while running:
     
     # Create a for loop to interate over the enemie list
     for i in range(num_of_enemies):
+        # Game over
+        if enemyY[i] > 500:
+            for j in range(num_of_enemies):
+                enemyY[j] = 2000
+            game_over() # Call game over function
+            break
         # Update enemyX values
         enemyX[i] += enemyX_move[i]
         # Make the enemy move left-right and down envery time it reach the boundary
