@@ -1,1 +1,4 @@
+# Ignore images
 *.png
+# Ignore sound
+*.wav
