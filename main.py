@@ -1,5 +1,6 @@
 import pygame
 import random
+import math
 
 # initialize pygame
 pygame.init()
@@ -23,9 +24,9 @@ playerX_move = 0
 
 # Set Enemy image and coordinates 
 enemyImg = pygame.image.load('images\\enemy.png')
-enemyX = random.randint(0, 800)
+enemyX = random.randint(0, 735)
 enemyY = random.randint(50, 150)
-enemyX_move = 0.3
+enemyX_move = 0.1
 enemyY_move = 40
 
 # Set Bullet image and coordinates 
@@ -34,6 +35,9 @@ bulletX = 0
 bulletY = 520
 bulletY_move = 1
 bullet_state = 'ready' # is not visible, no motion
+
+# Score variable
+score = 0
 
 # Function to display the player
 def player(x, y):
@@ -48,6 +52,14 @@ def fire_bullet(x, y):
     global bullet_state
     bullet_state = 'fire' # is visible, in motion
     screen.blit(bulletImg, (x + 19, y + 10)) # add values to center the bullet
+
+# Function to find the distance between two points with coordinates for the collition
+def is_collition(enemyX, enemyY, bulletX, bulletY):
+    distance = math.sqrt((math.pow(enemyX - bulletX, 2)) + (math.pow(enemyY - bulletY, 2)))
+    if distance < 57:
+        return True
+    else:
+        return False
 
 # Game loop
 running = True
@@ -93,20 +105,30 @@ while running:
 
     # Make the enemy move left-right and down envery time it reach the boundary
     if enemyX <= 0:
-        enemyX_move = 0.3
+        enemyX_move = 0.1
         enemyY += enemyY_move
     elif enemyX >= 736:
-        enemyX_move = -0.3
+        enemyX_move = -0.1
         enemyY += enemyY_move
 
     # Bullet reload
     if bulletY <= 0:
         bulletY = 520
         bullet_state = 'ready'
-    # Bullet movement
+    # Bullet movement calling bullet function
     if bullet_state is 'fire':
         fire_bullet(bulletX, bulletY)
         bulletY -= bulletY_move
+
+    # Call the collition function to check collition
+    collition = is_collition(enemyY, enemyY, bulletX, bulletY)
+    if collition:
+        bulletY = 520
+        bullet_state = 'ready'
+        score += 1
+        print(score)
+        enemyX = random.randint(0, 735)
+        enemyY = random.randint(50, 150)
 
     # Call player function
     player(playerX, playerY)
