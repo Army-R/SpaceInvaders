@@ -28,6 +28,12 @@ enemyY = random.randint(50, 150)
 enemyX_move = 0.3
 enemyY_move = 40
 
+# Set Bullet image and coordinates 
+bulletImg = pygame.image.load('images\\bullet.png')
+bulletY = 520
+bulletY_move = 0.5
+bullet_state = 'ready' # is not visible, no motion
+
 # Function to display the player
 def player(x, y):
     screen.blit(playerImg, (x, y))
@@ -35,6 +41,12 @@ def player(x, y):
 # Function to display the enemy
 def enemy(x, y):
     screen.blit(enemyImg, (x, y))
+
+# Function to display and fire the bullet
+def fire_bullet(x, y):
+    global bullet_state
+    bullet_state = 'fire' # is visible, in motion
+    screen.blit(bulletImg, (x + 19, y + 10)) # add values to center the bullet
 
 # Game loop
 running = True
@@ -49,16 +61,20 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-        # Move the player
         if event.type == pygame.KEYDOWN:
+            # Move the player to the left
             if event.key == pygame.K_LEFT:
                 playerX_move = -0.3
+            # Move the player to the right
             if event.key == pygame.K_RIGHT:
                 playerX_move = 0.3
+            # Shoot the bullet
+            if event.key == pygame.K_SPACE:
+                fire_bullet(playerX, bulletY)
+        
         if event.type == pygame.KEYUP:
             if event.key == pygame.K_LEFT or event.key == pygame.K_RIGHT:
                 playerX_move = 0
-        
 
     # Update playerX values
     playerX += playerX_move
@@ -79,6 +95,11 @@ while running:
     elif enemyX >= 736:
         enemyX_move = -0.3
         enemyY += enemyY_move
+
+    # Bullet movement
+    if bullet_state is 'fire':
+        fire_bullet(playerX, bulletY)
+        bulletY -= bulletY_move
 
     # Call player function
     player(playerX, playerY)
